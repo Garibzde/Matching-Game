@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8"/>
+        <title>Matching Game</title>
+         <style>
+            table { border-collapse: collapse; margin: 10vh auto }
+            td { width: 100px; height: 100px; border: 1px solid #333; 
+                font-size: 2em; text-align: center; background-size: cover; }
+        </style>
+    </head>    
+    <body>
+        <table id="cdv"></table>
+    </body>
+    <script>
+        const cdv = document.getElementById('cdv')
+        let kod=''
+        let arr=[]
+        let matris=[]
+        let first=[]
+        let x=0
+        let count=0
+
+        for (let i = 1; i <=8; i++) {
+            arr.push(i)
+            arr.push(i)            
+        }
+        arr.sort((a,b)=> .5-Math.random())
+
+        for (let i = 0; i < 4; i++) {
+            matris[i]=[]
+            kod+='<tr>'
+            for (let j =0; j < 4; j++) {
+                matris[i][j]=arr[x]
+                kod+=`<td id="x${i}${j}" onclick="turnOn(${i}, ${j})" style="background-image: url('img/${matris[i][j]}.png')" ></td>`
+                x++
+                
+            }    
+            kod+='</tr>'            
+        }
+        cdv.innerHTML=kod
+        setTimeout(turnOff,5000)
+
+        function turnOff() {
+            for (let i = 0; i <4; i++) {
+                for (let j = 0; j < 4 ; j++) {
+                    turn(i,j,0)                    
+                }                
+            }
+            
+        }
+        function turnOn(i,j) {
+            turn(i,j,matris[i][j])
+            if (first.length) {
+                if (matris[i][j]==matris[first[0]][first[1]]) {
+                    count++
+                    if(count===8) gameOver()
+                    first=[]
+                }else{
+                    setTimeout(function(){
+                        turn(i,j,0)
+                        turn(first[0],first[1],0)
+                        first=[]
+                    },1000)
+                }
+                
+            }else{
+                first=[i,j]
+            }
+            
+        }
+        function turn(i,j,img) {
+            const td =document.getElementById(`x${i}${j}`)
+            td.style.backgroundImage=`url('img/${img}.png')`
+        }
+        function gameOver() {
+            let yazi='    UDDUNNNN    '
+            let tds =cdv.querySelectorAll('td')
+            for (let i = 0; i < tds.length; i++) {
+                tds[i].innerHTML=yazi[i]     
+                tds[i].style.backgroundImage = 'none'
+                tds[i].style.background='red'
+                tds[i].style.color = 'white'           
+            }
+        }
+    </script>
+</html>
